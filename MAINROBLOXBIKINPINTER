@@ -1,0 +1,234 @@
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+local LocalPlayer = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
+
+local _ScreenGui = Instance.new('ScreenGui', game.CoreGui)
+_ScreenGui.Name = "KeySystem_ReFz"
+
+local _Frame = Instance.new('Frame', _ScreenGui)
+_Frame.Size = UDim2.new(0, 420, 0, 260)
+_Frame.Position = UDim2.new(0.5, -210, 0.5, -130)
+_Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+_Frame.BorderSizePixel = 0
+_Frame.Active = true
+_Frame.Draggable = true
+Instance.new('UICorner', _Frame).CornerRadius = UDim.new(0, 10)
+
+local _Header = Instance.new('TextLabel', _Frame)
+_Header.Size = UDim2.new(1, 0, 0, 36)
+_Header.BackgroundColor3 = Color3.fromRGB(45, 45, 48)
+_Header.Text = 'Key System - XPLOITERCOMUNITY'
+_Header.TextSize = 18
+_Header.Font = Enum.Font.GothamBold
+_Header.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new('UICorner', _Header).CornerRadius = UDim.new(0, 10)
+
+local _Close = Instance.new('TextButton', _Header)
+_Close.Size = UDim2.new(0, 36, 0, 28)
+_Close.Position = UDim2.new(1, -40, 0, 4)
+_Close.Text = 'X'
+_Close.Font = Enum.Font.GothamBold
+_Close.TextSize = 16
+_Close.BackgroundTransparency = 1
+_Close.TextColor3 = Color3.fromRGB(255, 100, 100)
+_Close.MouseButton1Click:Connect(function() _ScreenGui:Destroy() end)
+
+local _Frame2 = Instance.new('Frame', _Frame)
+_Frame2.Size = UDim2.new(1, -10, 1, -46)
+_Frame2.Position = UDim2.new(0, 5, 0, 40)
+_Frame2.BackgroundTransparency = 1
+
+local _LabelEnter = Instance.new('TextLabel', _Frame2)
+_LabelEnter.Size = UDim2.new(0, 120, 0, 24)
+_LabelEnter.Position = UDim2.new(0, 8, 0, 4)
+_LabelEnter.Text = 'Enter Key:'
+_LabelEnter.Font = Enum.Font.GothamSemibold
+_LabelEnter.TextSize = 14
+_LabelEnter.TextColor3 = Color3.fromRGB(235, 235, 235)
+_LabelEnter.BackgroundTransparency = 1
+
+local _TextBox = Instance.new('TextBox', _Frame2)
+_TextBox.Size = UDim2.new(0, 280, 0, 28)
+_TextBox.Position = UDim2.new(0, 8, 0, 30)
+_TextBox.PlaceholderText = 'Type your key here...'
+_TextBox.Text = ''
+_TextBox.Font = Enum.Font.Gotham
+_TextBox.TextSize = 16
+_TextBox.TextColor3 = Color3.fromRGB(10, 10, 10)
+_TextBox.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+Instance.new('UICorner', _TextBox)
+
+local _CheckBtn = Instance.new('TextButton', _Frame2)
+_CheckBtn.Size = UDim2.new(0, 100, 0, 28)
+_CheckBtn.Position = UDim2.new(0, 300, 0, 30)
+_CheckBtn.Text = 'Check Key'
+_CheckBtn.Font = Enum.Font.GothamBold
+_CheckBtn.TextSize = 14
+Instance.new('UICorner', _CheckBtn)
+
+local _Status = Instance.new('TextLabel', _Frame2)
+_Status.Size = UDim2.new(1, -16, 0, 40)
+_Status.Position = UDim2.new(0, 8, 0, 68)
+_Status.Text = 'Status: Key not checked yet'
+_Status.TextColor3 = Color3.fromRGB(220, 220, 220)
+_Status.Font = Enum.Font.Gotham
+_Status.BackgroundTransparency = 1
+
+local _Line = Instance.new('Frame', _Frame2)
+_Line.Size = UDim2.new(1, -16, 0, 2)
+_Line.Position = UDim2.new(0, 8, 0, 110)
+_Line.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+
+local _LabelGame = Instance.new('TextLabel', _Frame2)
+_LabelGame.Size = UDim2.new(0, 200, 0, 20)
+_LabelGame.Position = UDim2.new(0, 8, 0, 120)
+_LabelGame.Text = 'Get Key (Mini-game)'
+_LabelGame.Font = Enum.Font.GothamSemibold
+_LabelGame.TextColor3 = Color3.fromRGB(235, 235, 235)
+_LabelGame.BackgroundTransparency = 1
+
+local _StartBtn = Instance.new('TextButton', _Frame2)
+_StartBtn.Size = UDim2.new(0, 100, 0, 28)
+_StartBtn.Position = UDim2.new(0, 8, 0, 145)
+_StartBtn.Text = 'Start Game'
+_StartBtn.Font = Enum.Font.GothamBold
+Instance.new('UICorner', _StartBtn)
+
+local _GameInfo = Instance.new('TextLabel', _Frame2)
+_GameInfo.Size = UDim2.new(0, 260, 0, 28)
+_GameInfo.Position = UDim2.new(0, 120, 0, 145)
+_GameInfo.Text = 'Press Start. Wait for Claim button!'
+_GameInfo.TextWrapped = true
+_GameInfo.TextColor3 = Color3.fromRGB(220, 220, 220)
+_GameInfo.BackgroundTransparency = 1
+
+local _ClaimBtn = Instance.new('TextButton', _Frame2)
+_ClaimBtn.Size = UDim2.new(0, 110, 0, 32)
+_ClaimBtn.Position = UDim2.new(0, 8, 0, 180)
+_ClaimBtn.Text = 'Claim'
+_ClaimBtn.Font = Enum.Font.GothamBold
+_ClaimBtn.Visible = false
+Instance.new('UICorner', _ClaimBtn)
+
+local CorrectKey = "REFZ-XPLOITER-" .. tostring(os.date("%d%m"))
+local function StartHub()
+    _ScreenGui:Destroy()
+    
+    local SelectedPlayer = nil
+    local FlingV1, FlingV2, noclip, Spectating = false, false, true, false
+    local targetPlayer = nil
+    
+    if not getgenv().Network then
+        getgenv().Network = {BaseParts = {}, Velocity = Vector3.new(10000, 10000, 10000)}
+        RunService.Heartbeat:Connect(function()
+            pcall(function()
+                sethiddenproperty(LocalPlayer, "SimulationRadius", math.huge)
+                for _,p in pairs(getgenv().Network.BaseParts) do
+                    if p:IsDescendantOf(Workspace) then p.Velocity = getgenv().Network.Velocity end
+                end
+            end)
+        end)
+    end
+
+    local Attachment1 = Instance.new("Attachment", Instance.new("Part", Workspace))
+    Attachment1.Parent.Anchored = true; Attachment1.Parent.Transparency = 1; Attachment1.Parent.CanCollide = false
+
+    local function ForcePart(v)
+        if v:IsA("BasePart") and not v.Anchored and not v.Parent:FindFirstChildOfClass("Humanoid") then
+            pcall(function()
+                v.CanCollide = false
+                table.insert(getgenv().Network.BaseParts, v)
+                local att = v:FindFirstChild("J_Att") or Instance.new("Attachment", v)
+                att.Name = "J_Att"
+                local torque = v:FindFirstChild("J_Torque") or Instance.new("Torque", v)
+                torque.Name = "J_Torque"; torque.Attachment0 = att; torque.Torque = Vector3.new(1e10, 1e10, 1e10) 
+                local align = v:FindFirstChild("J_Align") or Instance.new("AlignPosition", v)
+                align.Name = "J_Align"; align.Attachment0 = att; align.Attachment1 = Attachment1
+                align.MaxForce = math.huge; align.Responsiveness = 200
+            end)
+        end
+    end
+
+    local Window = WindUI:CreateWindow({
+        Title = "<i>ReFz Hub | Universal</i>",
+        Icon = "rbxassetid://10734950309",
+        Author = "jasrajakegelapan",
+        Theme = "Dark"
+    })
+
+    local TrollTab = Window:Tab({ Title = "<i>Troll Player</i>", Icon = "zap" })
+    local function GetPlrs() local t = {} for _,p in pairs(Players:GetPlayers()) do if p ~= LocalPlayer then table.insert(t, p.Name) end end return t end
+    local TargetDrop = TrollTab:Dropdown({ Title = "<i>Select Victim</i>", Values = GetPlrs(), Callback = function(v) SelectedPlayer = v; targetPlayer = Players:FindFirstChild(v) end })
+    TrollTab:Button({ Title = "<i>Refresh List</i>", Callback = function() TargetDrop:Refresh(GetPlrs()) end })
+    TrollTab:Toggle({ Title = "<i>Fling v1 (area objects)</i>", Callback = function(v) FlingV1 = v end })
+    TrollTab:Toggle({ Title = "<i>Fling V2 (Op)</i>", Callback = function(v) FlingV2 = v end })
+    TrollTab:Button({ Title = "<i>Spectate Players</i>", Callback = function()
+        if not Spectating then if targetPlayer and targetPlayer.Character then Camera.CameraSubject = targetPlayer.Character:FindFirstChildOfClass("Humanoid"); Spectating = true end
+        else Camera.CameraSubject = LocalPlayer.Character:FindFirstChildOfClass("Humanoid"); Spectating = false end
+    end })
+
+    local SkyTab = Window:Tab({ Title = "<i>Skybox</i>", Icon = "cloud" })
+    local function SetSky(id) local sky = Lighting:FindFirstChildOfClass("Sky") or Instance.new("Sky", Lighting); sky.SkyboxBk = "rbxassetid://"..id; sky.SkyboxDn = "rbxassetid://"..id; sky.SkyboxFt = "rbxassetid://"..id; sky.SkyboxLf = "rbxassetid://"..id; sky.SkyboxRt = "rbxassetid://"..id; sky.SkyboxUp = "rbxassetid://"..id end
+    SkyTab:Button({ Title = "<i>Purple Nebula</i>", Callback = function() SetSky(159454299) end })
+    SkyTab:Button({ Title = "<i>Red Sun</i>", Callback = function() SetSky(444033930) end })
+    SkyTab:Button({ Title = "<i>Reset Sky</i>", Callback = function() if Lighting:FindFirstChildOfClass("Sky") then Lighting:FindFirstChildOfClass("Sky"):Destroy() end end })
+
+    local ScriptTab = Window:Tab({ Title = "<i>Script</i>", Icon = "code" })
+    ScriptTab:Button({ Title = "<i>Fly GUI V3</i>", Callback = function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Gui-Fly-v3-37111"))() end })
+    ScriptTab:Button({ Title = "<i>Shiftlock</i>", Callback = function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Shiftlock-72866"))() end })
+
+    local ProtectTab = Window:Tab({ Title = "<i>Protection</i>", Icon = "shield" })
+    ProtectTab:Toggle({ Title = "<i>Anti-Sit</i>", Callback = function(v) _G.AntiSit = v end })
+    ProtectTab:Toggle({ Title = "<i>Anti-Void</i>", Callback = function(v) _G.AntiVoid = v end })
+
+    local InfoTab = Window:Tab({ Title = "<i>Info</i>", Icon = "info" })
+    InfoTab:Button({ Title = "<i>Copy TikTok: jasrajakegelapan</i>", Callback = function() setclipboard("jasrajakegelapan"); Window:Notification({Title = "<i>COPY</i>", Content = "<i>Nama TikTok Berhasil di Copy!</i>", Type = "Success"}) end })
+    InfoTab:Button({ Title = "<i>Copy Roblox: bapakku_dejet365</i>", Callback = function() setclipboard("bapakku_dejet365"); Window:Notification({Title = "<i>COPY</i>", Content = "<i>Username Roblox Berhasil di Copy!</i>", Type = "Success"}) end })
+
+    RunService.RenderStepped:Connect(function()
+        if (FlingV1 or FlingV2) and targetPlayer and targetPlayer.Character then
+            local root = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if root then Attachment1.WorldPosition = root.Position + Vector3.new(math.random(-1,1), 0, math.random(-1,1))
+                if FlingV2 and LocalPlayer.Character then LocalPlayer.Character.HumanoidRootPart.CFrame = root.CFrame * CFrame.Angles(math.rad(math.random(0,360)), 0, 0) end
+            end
+        end
+    end)
+
+    RunService.Heartbeat:Connect(function()
+        if _G.AntiVoid and LocalPlayer.Character then if LocalPlayer.Character.HumanoidRootPart.Position.Y < -50 then LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 50, 0) end end
+        if _G.AntiSit and LocalPlayer.Character then LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Sit = false end
+    end)
+
+    Window:Notification({ Title = "<i>ReFz Hub V95</i>", Content = "<i>KEY ACCEPTED! WELCOME!</i>", Type = "Success" })
+end
+
+_StartBtn.MouseButton1Click:Connect(function()
+    _StartBtn.Visible = false
+    _GameInfo.Text = "Waiting for Claim button..."
+    task.wait(5)
+    _ClaimBtn.Visible = true
+    _GameInfo.Text = "CLICK CLAIM"
+end)
+
+_ClaimBtn.MouseButton1Click:Connect(function()
+    _ClaimBtn.Visible = false
+    setclipboard(CorrectKey)
+    _Status.Text = "Status: Key Copied! Paste it in the box."
+    _Status.TextColor3 = Color3.fromRGB(100, 255, 100)
+end)
+
+_CheckBtn.MouseButton1Click:Connect(function()
+    if _TextBox.Text == CorrectKey then
+        _Status.Text = "Loading Hub..."
+        _Status.TextColor3 = Color3.fromRGB(0, 255, 0)
+        task.wait(1)
+        StartHub()
+    else
+        _Status.Text = "Status: WRONG KEY! Try Mini-game."
+        _Status.TextColor3 = Color3.fromRGB(255, 0, 0)
+    end
+end)
